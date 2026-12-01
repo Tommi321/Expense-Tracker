@@ -41,7 +41,12 @@ class Program
                             number++;
                         }
                     }
+
                     
+                    Console.WriteLine("Elo");
+                    Console.WriteLine("Elo");
+                    Console.WriteLine("Elo");
+                    Console.WriteLine("Elo");
                     break;
 
                 case "3":
