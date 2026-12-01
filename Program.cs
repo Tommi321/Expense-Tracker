@@ -4,6 +4,8 @@ class Program
 {
     static void Main()
     {
+        List<Expense> expenses = new List<Expense>();
+
         while (true)
         {
             ConsoleMenu.ShowMenu();
@@ -19,7 +21,9 @@ class Program
                     expense.Amount = 10.50m;
                     expense.Category = "Groceries";
                     expense.Date = new DateOnly(2026, 12, 01);
+                    expenses.Add(expense);
                     Console.WriteLine($"Amount: {expense.Amount}$\nCategory: {expense.Category}\nDate: {expense.Date}");
+                    Console.WriteLine($"Liczba wydatków: {expenses.Count}");
                     break;
 
                 case "2":
