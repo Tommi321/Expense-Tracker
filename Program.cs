@@ -23,11 +23,25 @@ class Program
                     expense.Date = new DateOnly(2026, 12, 01);
                     expenses.Add(expense);
                     Console.WriteLine($"Amount: {expense.Amount}$\nCategory: {expense.Category}\nDate: {expense.Date}");
-                    Console.WriteLine($"Liczba wydatków: {expenses.Count}");
+                    Console.WriteLine($"Number of Expenses: {expenses.Count}");
                     break;
 
                 case "2":
-                    Console.WriteLine("View all expenses");
+                    if (expenses.Count == 0)
+                    {
+                        Console.WriteLine("No Expenses.");
+                    }
+                    else
+                    {
+                        int number = 1;
+
+                        foreach(Expense item in expenses)
+                        {
+                            Console.WriteLine($"{number}. Amount: {item.Amount}$\nCategory: {item.Category}\nDate: {item.Date}");
+                            number++;
+                        }
+                    }
+                    
                     break;
 
                 case "3":
