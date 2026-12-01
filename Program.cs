@@ -1,0 +1,57 @@
+﻿namespace ExpenseTracker;
+
+class Program
+{
+    static void Main()
+    {
+        while (true)
+        {
+            ConsoleMenu.ShowMenu();
+            Console.Write("Twoj wybor: ");
+            string choice = Console.ReadLine() ?? "";
+            
+
+
+            switch (choice)
+            {
+                case "1":
+                    Expense expense = new Expense();
+                    expense.Amount = 10.50m;
+                    expense.Category = "Groceries";
+                    expense.Date = new DateOnly(2026, 12, 01);
+                    Console.WriteLine($"Amount: {expense.Amount}$\nCategory: {expense.Category}\nDate: {expense.Date}");
+                    break;
+
+                case "2":
+                    Console.WriteLine("View all expenses");
+                    break;
+
+                case "3":
+                    Console.WriteLine("delete");
+                    break;
+
+                case "4":
+                    Console.WriteLine("Search by category");
+                    break;
+
+                case "5":
+                    Console.WriteLine("report");
+                    break;
+
+                case "6":
+                    Console.WriteLine("Exit");
+                    return;
+
+                default:
+                    Console.WriteLine("Invalid choice! Try again.");
+                    break;
+
+            }
+
+            Console.WriteLine("Press Enter, to continue...");
+            Console.ReadLine();
+        }
+
+    }
+}
+
