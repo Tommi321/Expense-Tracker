@@ -1,4 +1,5 @@
-﻿namespace ExpenseTracker;
+﻿using System.Globalization;
+namespace ExpenseTracker;
 
 class Program
 {
@@ -9,7 +10,7 @@ class Program
         while (true)
         {
             ConsoleMenu.ShowMenu();
-            Console.Write("Twoj wybor: ");
+            Console.Write("Your choice: ");
             string choice = Console.ReadLine() ?? "";
             
 
@@ -17,14 +18,32 @@ class Program
             switch (choice)
             {
                 case "1":
-                    Expense expense = new Expense();
-                    expense.Amount = 10.50m;
-                    expense.Category = "Groceries";
-                    expense.Date = new DateOnly(2026, 12, 01);
-                    expenses.Add(expense);
-                    Console.WriteLine($"Amount: {expense.Amount}$\nCategory: {expense.Category}\nDate: {expense.Date}");
-                    Console.WriteLine($"Number of Expenses: {expenses.Count}");
-                    break;
+                    {
+                        Expense expense = new Expense();
+                        Console.WriteLine("===== Add Expense =====");
+
+                        Console.Write("Enter amount (PLN): ");
+                        string amountInput = Console.ReadLine() ?? "";
+                            expense.Amount = decimal.Parse(
+                            amountInput,
+                            CultureInfo.InvariantCulture
+                        );
+
+                        Console.Write("Enter category: ");
+                        expense.Category = Console.ReadLine() ?? "";
+
+                        Console.Write("Enter date (dd-MM-yyyy): ");
+                        string dateInput = Console.ReadLine() ?? "";
+                        expense.Date = DateOnly.ParseExact(
+                            dateInput,
+                            "dd-MM-yyyy",
+                            CultureInfo.InvariantCulture
+                        );
+
+                        expenses.Add(expense);
+                        break;
+                    }
+                    
 
                 case "2":
                     if (expenses.Count == 0)
@@ -37,7 +56,7 @@ class Program
 
                         foreach(Expense item in expenses)
                         {
-                            Console.WriteLine($"{number}. Amount: {item.Amount}$\nCategory: {item.Category}\nDate: {item.Date}");
+                            Console.WriteLine($"{number}. Amount: {item.Amount}zł\nCategory: {item.Category}\nDate: {item.Date}");
                             number++;
                         }
                     }
