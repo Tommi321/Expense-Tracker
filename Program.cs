@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 namespace ExpenseTracker;
 
 class Program
@@ -22,15 +23,32 @@ class Program
                         Expense expense = new Expense();
                         Console.WriteLine("===== Add Expense =====");
 
-                        Console.Write("Enter amount (PLN): ");
-                        string amountInput = Console.ReadLine() ?? "";
-                            expense.Amount = decimal.Parse(
-                            amountInput,
-                            CultureInfo.InvariantCulture
-                        );
+                        while (true)
+                        {
+                            Console.Write("Enter amount (PLN): ");
+                            string amountInput = Console.ReadLine() ?? "";
 
-                        Console.Write("Enter category: ");
-                        expense.Category = Console.ReadLine() ?? "";
+                            if (ExpenseValidator.TryValidateAmount(amountInput, out decimal amount))
+                            {
+                                expense.Amount = amount;
+                                break;
+                            }                           
+                            Console.WriteLine("Invalid amount. Please enter a positive number.");
+                            
+                        }
+
+                        while (true)
+                        {
+                            Console.Write("Enter category: ");
+                            string categoryInput = Console.ReadLine() ?? "";
+
+                            if (ExpenseValidator.TryValidCategory(categoryInput))
+                            {
+                                expense.Category = categoryInput.Trim();
+                                break;
+                            }
+                            Console.WriteLine("Invalid category. Please enter a category.");
+                        }
 
                         Console.Write("Enter date (dd-MM-yyyy): ");
                         string dateInput = Console.ReadLine() ?? "";
